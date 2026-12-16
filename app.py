@@ -194,6 +194,6 @@ if user_input:
 MAX_HISTORY = 20  # Max messages to keep
 if len(current["chat_history"]) > MAX_HISTORY:
     summary_prompt = "\n".join([msg for _, msg, _ in current["chat_history"]])
-    summary = chat_llm.invoke(f"Summarize the following conversation into a short context for future answers:\n\n{summary}").content
+    summary = chat_llm.invoke(f"Summarize the following conversation into a short context for future answers:\n\n{summary_prompt}").content
     # Keep only summary + last few messages
     current["chat_history"] = [("assistant", summary, timestamp)] + current["chat_history"][-10:]
